@@ -29,7 +29,7 @@ inputs:
   headless:
     description: "Run in headless mode (true/false). If 'false' action will attempt to setup Xvfb on Linux"
     required: false
-    default: "true"
+    default: "false"
   environment:
     description: "Environment to run on: QA or PROD (default: PROD)"
     required: false
