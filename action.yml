@@ -111,6 +111,15 @@ runs:
           echo "profile=${{ inputs.profile_id }}"
         } > "${CONFIG_PATH}"
 
+        if [ "${{ inputs.headless }}" = "true" ]; then
+          echo "headless=true" >> "${CONFIG_PATH}"
+        else
+          echo "headless=false" >> "${CONFIG_PATH}"
+        fi
+
+        echo "default.env generated:"
+        cat "${CONFIG_PATH}"
+
         # expose CLI path to job
         echo "${TARGET}" >> $GITHUB_PATH
         echo "sedstart installed to ${TARGET}; config at ${CONFIG_PATH}"
@@ -153,6 +162,12 @@ runs:
           "profile=${{ inputs.profile_id }}"
         ) | Out-File -FilePath $configPath -Encoding utf8
 
+        if ('${{ inputs.headless }}' -eq 'true') {
+          Add-Content $configPath "headless=true"
+        } else {
+          Add-Content $configPath "headless=false"
+        }
+        
         # add to PATH for job
         Add-Content -Path $Env:GITHUB_PATH -Value $targetDir
         Write-Host "sedstart installed to $targetDir; config at $configPath"
